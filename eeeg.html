@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EEG BCI System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:#eef3f9;color:#333;}
+
+.sidebar{
+width:260px;height:100vh;background:#0b1f3a;color:white;position:fixed;overflow:auto;
+}
+.sidebar h2{text-align:center;padding:20px;}
+.sidebar a{display:block;padding:12px;color:white;text-decoration:none;}
+.sidebar a:hover{background:#123d6b;}
+
+.main{margin-left:260px;padding:25px;}
+
+.section{
+background:white;margin-bottom:25px;padding:25px;border-radius:14px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+.section h2{color:#0b1f3a;margin-bottom:10px;}
+.section p{line-height:1.7;margin-bottom:10px;}
+
+canvas{width:100%;height:200px;background:black;border-radius:10px;}
+
+@media(max-width:768px){
+.sidebar{display:none;}
+.main{margin-left:0;}
+}
+
+.special-container{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:15px;
+}
+
+.special-card{
+flex:1;
+min-width:250px;
+background:#f4f8ff;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.special-card:hover{
+transform:translateY(-5px);
+}
+
+.special-card h3{
+color:#0b1f3a;
+margin-bottom:10px;
+}
+
+.preview-box{
+background:#0b1f3a;
+color:white;
+padding:12px;
+border-radius:8px;
+margin:10px 0;
+font-size:13px;
+}
+
+.special-card a{
+display:inline-block;
+margin-top:10px;
+color:#0b1f3a;
+font-weight:600;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>EEG BCI</h2>
+<a href="#eeg">EEG</a>
+<a href="#brain">Brain</a>
+<a href="#signal">Signal</a>
+<a href="#chaos">Chaos</a>
+<a href="#working">Working</a>
+<a href="#steps">Steps</a>
+<a href="#simulation">Why Simulation</a>
+<a href="#hardware">Hardware</a>
+<a href="#applications">Applications</a>
+<a href="#limitations">Limitations</a>
+<a href="#references">References</a>
+<a href="#special">Special Links</a>
+</div>
+
+<div class="main">
+
+<div class="section" id="eeg">
+<h2>What is EEG?</h2>
+<p>
+Electroencephalography (EEG) is a method used to record electrical activity of the brain using electrodes placed on the scalp.
+The human brain operates using billions of neurons that communicate through electrical impulses.
+When groups of neurons fire simultaneously, they generate measurable electrical fields that can be captured externally.
+</p>
+<p>
+EEG signals are extremely small (in microvolts) and are highly sensitive to interference.
+Because of this, amplification and filtering are necessary before analysis.
+Despite its limitations, EEG is widely used due to its high temporal resolution,
+allowing real-time monitoring of brain activity.
+</p>
+<p>
+EEG plays a critical role in Brain-Computer Interfaces (BCI),
+where it enables direct communication between the brain and external devices.
+</p>
+</div>
+
+<div class="section" id="brain">
+<h2>How Brain Works</h2>
+<p>
+The brain consists of neurons connected through synapses.
+Each neuron transmits electrical signals to communicate with others.
+When a person thinks or imagines movement, specific neural circuits become active.
+</p>
+<p>
+The motor cortex is responsible for voluntary movement.
+Even when movement is imagined, similar neural patterns are generated.
+This phenomenon allows EEG systems to interpret user intentions.
+</p>
+<p>
+These signals propagate through brain tissue and can be captured on the scalp.
+</p>
+</div>
+
+<div class="section" id="signal">
+<h2>What is a Signal?</h2>
+<p>
+A signal is a representation of information over time.
+In EEG, signals represent electrical activity of the brain.
+These signals are continuous waveforms composed of different frequencies.
+</p>
+<p>
+EEG signals are categorized into Delta, Theta, Alpha, Beta, and Gamma bands.
+Each corresponds to a different mental state such as sleep, relaxation, or concentration.
+</p>
+<p>
+Signal processing is required to extract meaningful information from raw data.
+</p>
+</div>
+
+<div class="section" id="chaos">
+<h2>What is Chaos in EEG?</h2>
+<p>
+EEG signals are highly chaotic and non-linear in nature.
+They are affected by various factors such as eye movement, muscle activity, and environmental noise.
+</p>
+<p>
+This makes raw EEG data difficult to interpret.
+Advanced filtering and preprocessing techniques are required to remove unwanted components.
+</p>
+<p>
+Despite this complexity, patterns can still be extracted using machine learning techniques.
+</p>
+</div>
+
+<div class="section" id="working">
+<h2>How EEG Cursor Control Works</h2>
+<p>
+The system starts when a user imagines a movement.
+This generates electrical signals in the brain.
+EEG electrodes capture these signals and convert them into digital form.
+</p>
+<p>
+The signals are then processed and filtered.
+Important features are extracted and fed into a machine learning model.
+The model classifies the signal into commands such as left or right.
+</p>
+<p>
+The command is then executed by moving the cursor on the screen.
+This process happens continuously in real time.
+</p>
+</div>
+
+<div class="section" id="steps">
+<h2>Step-by-Step Process</h2>
+<p>
+1. User intention (motor imagery)<br>
+2. Neural activation<br>
+3. Signal generation<br>
+4. Signal propagation<br>
+5. EEG acquisition<br>
+6. Amplification<br>
+7. Analog-to-digital conversion<br>
+8. Noise filtering<br>
+9. Feature extraction<br>
+10. Classification using AI<br>
+11. Command generation<br>
+12. Cursor movement<br>
+13. Feedback loop
+</p>
+</div>
+
+<div class="section" id="simulation">
+<h2>Why Simulation Instead of Real System?</h2>
+<p>
+A real EEG-based Brain-Computer Interface system requires specialized hardware,
+including EEG headsets, amplifiers, and data acquisition systems.
+These components are expensive and not easily accessible for students.
+</p>
+<p>
+Additionally, real EEG systems are complex to set up and require proper electrode placement,
+signal calibration, and expertise in neuroscience.
+Noise and artifacts make real-world implementation challenging.
+</p>
+<p>
+Simulation provides a cost-effective and simplified way to understand the system.
+It allows visualization of brain signals and system workflow without requiring hardware.
+</p>
+<p>
+Therefore, simulation is ideal for learning, demonstration, and initial development.
+</p>
+</div>
+
+<div class="section" id="hardware">
+<h2>Hardware Requirements (Real System)</h2>
+<p>
+A real EEG system requires EEG electrodes, amplifiers, analog-to-digital converters,
+and a processing unit such as a computer or microcontroller.
+</p>
+<p>
+Popular EEG devices include consumer-grade headsets and research-grade systems.
+Additional components include signal processing software and machine learning frameworks.
+</p>
+</div>
+
+<div class="section" id="applications">
+<h2>Applications</h2>
+<p>
+EEG-based systems are used in medical diagnosis, gaming, prosthetics,
+and assistive technologies for disabled individuals.
+They enable hands-free control and improve accessibility.
+</p>
+</div>
+
+<div class="section" id="limitations">
+<h2>Limitations</h2>
+<p>
+EEG signals are noisy and have low spatial resolution.
+They are sensitive to interference and require complex processing.
+Accuracy may vary depending on user and conditions.
+</p>
+</div>
+<div class="section" id="references">
+<h2>References</h2>
+
+<p>
+The following sources were used to understand EEG systems, Brain-Computer Interfaces, and signal processing concepts:
+</p>
+
+<ul>
+<li>
+<a href="https://en.wikipedia.org/wiki/Electroencephalography" target="_blank">
+Electroencephalography – Wikipedia
+</a>
+</li>
+
+<li>
+<a href="https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface" target="_blank">
+Brain–Computer Interface – Wikipedia
+</a>
+</li>
+
+<li>
+<a href="https://www.ncbi.nlm.nih.gov/" target="_blank">
+National Center for Biotechnology Information (NCBI)
+</a>
+</li>
+
+<li>
+<a href="https://towardsdatascience.com" target="_blank">
+EEG & Machine Learning Articles – Towards Data Science
+</a>
+</li>
+
+<li>
+<a href="https://ieeexplore.ieee.org/" target="_blank">
+IEEE Xplore Digital Library (Research Papers)
+</a>
+</li>
+
+<li>
+<a href="https://www.sciencedirect.com/" target="_blank">
+ScienceDirect – EEG Research Publications
+</a>
+</li>
+</ul>
+
+<div class="highlight">
+These references provide foundational and advanced knowledge on EEG signal processing,
+brain activity analysis, and real-world BCI implementations.
+</div>
+<div class="section" id="special">
+<h2>Special Live References & Data Sources</h2>
+
+<p>
+These platforms provide real-world EEG datasets, simulations, and research environments.
+They are essential for understanding practical Brain-Computer Interface implementations.
+</p>
+
+</div>
+
+<div class="special-container">
+
+    <!-- PhysioNet Card -->
+    <div class="special-card">
+        <h3>PhysioNet EEG Motor Movement Dataset</h3>
+        <p>
+        This dataset provides real EEG recordings for motor imagery tasks.
+        It is widely used in research and machine learning model training for BCI systems.
+        </p>
+
+        <div class="preview-box">
+            <p>🔬 Live Dataset Platform Preview</p>
+            <p>Contains: EEG Signals, Motor Tasks, Real Subjects</p>
+        </div>
+
+        <a href="https://physionet.org/lightwave/?db=eegmmidb/1.0.0" target="_blank">
+            Open Live Site →
+        </a>
+    </div>
+
+    <!-- Google Share Card -->
+    <div class="special-card">
+        <h3>Additional EEG Resource Link</h3>
+        <p>
+        This shared resource contains additional materials related to EEG simulations,
+        datasets, or supporting files for this project.
+        </p>
+
+        <div class="preview-box">
+            <p>📁 External Resource Preview</p>
+            <p>Includes supporting data / research material</p>
+        </div>
+
+        <a href="https://share.google/w4mdUIp4MJLGnFR6m" target="_blank">
+            Open Resource →
+        </a>
+    </div>
+
+</div>
+</div>
+</div>
+
+</body>
+</html>
